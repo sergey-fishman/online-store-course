@@ -61,3 +61,4 @@
 /server/node_modules/uuid/dist/validate.js
 /server/node_modules/uuid/dist/version.js
 /server/node_modules/wkx/
+server/.env
