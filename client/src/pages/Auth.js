@@ -1,14 +1,36 @@
-import React from 'react';
+import React, {useContext, useState} from 'react';
 import Container from "react-bootstrap/Container";
 import {Card, Form, Row} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import {NavLink, useLocation} from "react-router-dom";
-import {LOGIN_ROUTE, REGISTRATION_ROUTE} from "../utils/consts";
+import {NavLink, useLocation, useNavigate} from "react-router-dom";
+import {LOGIN_ROUTE, REGISTRATION_ROUTE, SHOP_ROUTE} from "../utils/consts";
+import {login, registration} from "../http/userAPI";
+import {observer} from "mobx-react-lite";
+import {Context} from "../index";
 
-const Auth = () => {
+const Auth = observer(() => {
+    const {user} = useContext(Context)
     const location = useLocation();
-    console.log(location)
+    const navigate = useNavigate();
     const isLogin = location.pathname === LOGIN_ROUTE;
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+
+    const click = async () => {
+        try {
+            let data;
+            if (isLogin) {
+                data = await login(email, password)
+            } else {
+                data = await registration(email, password)
+            }
+            user.setUser(user)
+            user.setIsAuth(true)
+            navigate(SHOP_ROUTE)
+        } catch (e) {
+            alert(e.response.data.message)
+        }
+    }
 
     return (
         <Container
@@ -21,25 +43,35 @@ const Auth = () => {
                         id={"inputEmail"}
                         className={"mt-2"}
                         placeholder={"Enter your email..."}
-                        />
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                    />
                     <Form.Control
                         id={"inputPassword"}
                         className={"mt-2"}
                         placeholder={"Enter your password..."}
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                        type={'password'}
                     />
                     <Row className={"d-flex justify-content-between mt-3 pl-3 pr-3"}>
                         {
                             isLogin ?
-                            <div>Not registered yet? <NavLink to={REGISTRATION_ROUTE}>Sign up now!</NavLink></div>
-                            :
-                            <div>Already registered? <NavLink to={LOGIN_ROUTE}>Login here!</NavLink></div>
+                                <div>Not registered yet? <NavLink to={REGISTRATION_ROUTE}>Sign up now!</NavLink></div>
+                                :
+                                <div>Already registered? <NavLink to={LOGIN_ROUTE}>Login here!</NavLink></div>
                         }
-                        <Button id={"submitButton"} variant={"outline-success"}>{isLogin ? 'Login' : 'Register'}</Button>
+                        <Button
+                            id={"submitButton"}
+                            variant={"outline-success"}
+                            onClick={click}>
+                            {isLogin ? 'Login' : 'Register'}
+                        </Button>
                     </Row>
                 </Form>
             </Card>
         </Container>
     );
-};
+});
 
 export default Auth;
