@@ -13,6 +13,11 @@ const NavBar = observer(() => {
     const {user} = useContext(Context)
     const navigate = useNavigate()
 
+    const logOut = () => {
+        user.setUser = {};
+        user.setIsAuth(false);
+    }
+
     return (<Navbar bg="dark" data-bs-theme="dark">
         <Container>
             <NavLink style={{color: 'white'}} to={SHOP_ROUTE}>DeviceShop</NavLink>
@@ -24,7 +29,7 @@ const NavBar = observer(() => {
                         Admin panel
                     </Button>
                     <Button variant={"outline-light"}
-                            onClick={() => navigate(LOGIN_ROUTE)}
+                            onClick={() => logOut()}
                             className={"ms-2"}
                     >
                         Log out
@@ -32,7 +37,7 @@ const NavBar = observer(() => {
                 </Nav>
                 :
                 <Nav className="ms-auto" style={{color: 'white'}}>
-                    <Button variant={"outline-light"} onClick={() => user.setIsAuth(true)}>Sign up</Button>
+                    <Button variant={"outline-light"} onClick={() => navigate(LOGIN_ROUTE)}>Sign up</Button>
                 </Nav>}
         </Container>
     </Navbar>)
