@@ -17,7 +17,7 @@ const App = observer(() => {
                 user.setUser(data)
                 user.setIsAuth(true)
             }).finally (() => setLoading(false))
-        }, 1000)
+        }, 100)
     }, [user])
 
     if (loading) {
