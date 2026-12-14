@@ -1,32 +1,21 @@
-import React from 'react';
-import Container from "react-bootstrap/Container";
-import {Card, Col, Image, Row} from "react-bootstrap";
-import bigStar from '../assets/bigStar.png'
-import Button from "react-bootstrap/Button";
+import React, {useEffect, useState} from 'react';
+import {Button,Container,Card, Col, Image, Row} from "react-bootstrap";
+import bigStar from '../assets/bigStar.png';
+import {useParams} from "react-router-dom";
+import {fetchOneDevice} from "../http/deviceAPI";
 
 const DevicePage = () => {
-    const device = {
-        id: 4,
-        name: "3-Door French Door Refrigerator RF40 22 cu.ft.",
-        price: 5599,
-        rating: 4,
-        img: "51988e31-1bdc-4048-89f4-c101d3f01fca.jpg",
-        typeId: 1,
-        brandId: 1
-    }
-    const description = [
-        {id: 1, title: 'Dimensions in meters', description: '2x1x1'},
-        {id: 2, title: 'Color', description: 'White Snow'},
-        {id: 3, title: 'Superfrost', description: 'Yes'},
-        {id: 4, title: 'Power usage', description: '50mw'},
-        {id: 5, title: 'Pets-friendly', description: 'No'},
-    ]
+    const[device, setDevice] = useState({info: []})
+    const {id} = useParams()
+    useEffect(() => {
+        fetchOneDevice(id).then(data => setDevice(data))
+    }, [id])
 
     return (
         <Container className={"mt-2"}>
             <Row>
                 <Col md={4}>
-                    <Image width={300} height={300} src={device.img}/>
+                    <Image width={300} height={300} src={process.env.REACT_APP_API_URL + device.img}/>
                 </Col>
                 <Col md={4}>
                     <Row className={"d-flex flex-column align-items-center"}>
@@ -57,7 +46,7 @@ const DevicePage = () => {
             </Row>
             <Row className={"d-flex flex-column m-3"}>
                 <h1>Description</h1>
-                {description.map((info, index) =>
+                {device.info.map((info, index) =>
                     <Row key={info.id} style={{background: index % 2 === 0 ? 'lightgray' : 'transparent', padding: 4}}>
                         {info.title}: {info.description}
                     </Row>
