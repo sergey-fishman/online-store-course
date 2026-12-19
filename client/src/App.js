@@ -12,11 +12,19 @@ const App = observer(() => {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
+        if (!localStorage.getItem('token')) {
+            setLoading(false);
+            return;
+        }
         setTimeout(() => {
-            check().then(data => {
-                user.setUser(data)
-                user.setIsAuth(true)
-            }).finally (() => setLoading(false))
+            check()
+                .then(data => {
+                    user.setUser(data)
+                    user.setIsAuth(true)
+                }).catch(() => {
+                localStorage.removeItem('token')
+            })
+                .finally(() => setLoading(false))
         }, 100)
     }, [user])
 
