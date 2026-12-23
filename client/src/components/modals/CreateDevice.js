@@ -3,6 +3,7 @@ import {Button, Col, Dropdown, Form, Modal, Row} from "react-bootstrap";
 import {Context} from "../../index";
 import {createDevice, fetchBrands, fetchTypes} from "../../http/deviceAPI";
 import {observer} from "mobx-react-lite";
+import {getErrorMessage} from "../../http/errors";
 
 const CreateDevice = observer(({show, onHide}) => {
     const {device} = useContext(Context)
@@ -12,8 +13,12 @@ const CreateDevice = observer(({show, onHide}) => {
     const [info, setInfo] = useState([])
 
     useEffect(() => {
-        fetchTypes().then(data => device.setTypes(data))
-        fetchBrands().then(data => device.setBrands(data))
+        fetchTypes()
+            .then(data => device.setTypes(data))
+            .catch(e => console.error(e))
+        fetchBrands()
+            .then(data => device.setBrands(data))
+            .catch(e => console.error(e))
     }, [device])
 
     const addInfo = () => {
@@ -40,7 +45,9 @@ const CreateDevice = observer(({show, onHide}) => {
         formData.append('brandId', device.selectedBrand.id)
         formData.append('typeId', device.selectedType.id)
         formData.append('info', JSON.stringify(info))
-        createDevice(formData).then(data => onHide())
+        createDevice(formData)
+            .then(data => onHide())
+            .catch(e => alert(getErrorMessage(e)))
     }
 
     return (

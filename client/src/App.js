@@ -6,10 +6,13 @@ import {observer} from "mobx-react-lite";
 import {Context} from "./index";
 import {check} from "./http/userAPI";
 import {Spinner} from "react-bootstrap";
+import ServerError from "./components/ServerError";
+import {getErrorMessage} from "./http/errors";
 
 const App = observer(() => {
     const {user} = useContext(Context)
     const [loading, setLoading] = useState(true)
+    const [serverError, setServerError] = useState('')
 
     useEffect(() => {
         if (!localStorage.getItem('token')) {
@@ -21,8 +24,12 @@ const App = observer(() => {
                 .then(data => {
                     user.setUser(data)
                     user.setIsAuth(true)
-                }).catch(() => {
-                localStorage.removeItem('token')
+                }).catch(error => {
+                    if (!error.response) {
+                        setServerError(getErrorMessage(error)) // do not remove token if the server is not available
+                    } else {
+                        localStorage.removeItem('token')
+                    }
             })
                 .finally(() => setLoading(false))
         }, 100)
@@ -30,6 +37,10 @@ const App = observer(() => {
 
     if (loading) {
         return <Spinner animation={"grow"}/>
+    }
+
+    if (serverError) {
+        return <ServerError message={serverError}/>
     }
 
     return (
