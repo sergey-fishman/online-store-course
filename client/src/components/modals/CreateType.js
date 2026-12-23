@@ -1,13 +1,15 @@
 import React, {useState} from 'react';
 import {Button, Form, Modal} from "react-bootstrap";
 import {createType} from "../../http/deviceAPI";
-
+import {getErrorMessage} from "../../http/errors";
 
 const CreateType = ({show, onHide}) => {
     const [value, setValue] = useState('')
+
     const addType = () => {
-        createType({name: value}).then(data =>
-            setValue('')) // sets an empty input string after a successful request
+        createType({name: value})
+            .then(data => setValue('')) // sets an empty input string after a successful request
+            .catch(e => alert(getErrorMessage(e)))
         onHide();
     }
 

@@ -7,6 +7,7 @@ import {LOGIN_ROUTE, REGISTRATION_ROUTE, SHOP_ROUTE} from "../utils/consts";
 import {login, registration} from "../http/userAPI";
 import {observer} from "mobx-react-lite";
 import {Context} from "../index";
+import {getErrorMessage} from "../http/errors";
 
 const Auth = observer(() => {
     const {user} = useContext(Context)
@@ -28,7 +29,7 @@ const Auth = observer(() => {
             user.setIsAuth(true)
             navigate(SHOP_ROUTE)
         } catch (e) {
-            alert(e.response.data.message)
+            alert(getErrorMessage(e))
         }
     }
 

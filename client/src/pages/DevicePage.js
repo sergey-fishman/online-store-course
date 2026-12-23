@@ -3,13 +3,23 @@ import {Button,Container,Card, Col, Image, Row} from "react-bootstrap";
 import bigStar from '../assets/bigStar.png';
 import {useParams} from "react-router-dom";
 import {fetchOneDevice} from "../http/deviceAPI";
+import ServerError from "../components/ServerError";
+import {getErrorMessage} from "../http/errors";
 
 const DevicePage = () => {
     const[device, setDevice] = useState({info: []})
+    const [error, setError] = useState('')
     const {id} = useParams()
+
     useEffect(() => {
-        fetchOneDevice(id).then(data => setDevice(data))
+        fetchOneDevice(id)
+            .then(data => setDevice(data))
+            .catch(e => setError(getErrorMessage(e)))
     }, [id])
+
+    if (error) {
+        return <ServerError message={error}/>
+    }
 
     return (
         <Container className={"mt-2"}>
