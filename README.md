@@ -7,6 +7,9 @@ Test docs spreadsheets [link](https://docs.google.com/spreadsheets/d/1eWcB8NAHsW
 
 ### Update notes
 
+23 Dec, 2026 v.1.0.2
+- fix: added error and alert messages if server is not available
+
 19 Dec, 2026 v.1.0.1
 - Fixed Uncaught (in promise) AxiosError on the web-page when starting the client
 
