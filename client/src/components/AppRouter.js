@@ -1,6 +1,6 @@
 import React, {useContext} from 'react';
 import {Route, Routes, Navigate} from 'react-router-dom'
-import {authRoutes, publicRoutes} from "../routes";
+import {adminRoutes, authRoutes, publicRoutes} from "../routes";
 import {SHOP_ROUTE} from "../utils/consts";
 import {Context} from "../index";
 
@@ -10,7 +10,7 @@ const AppRouter = () => {
     console.log(user)
     return (
         <Routes>
-            {user.isAuth && authRoutes.map(({path, Component}) =>
+            {user.isAuth && user.user.role === 'ADMIN' && adminRoutes.map(({path, Component}) =>
                 <Route key={path} path={path} element={<Component/>}/>
             )}
             {publicRoutes.map(({path, Component}) =>

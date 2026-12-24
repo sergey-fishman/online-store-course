@@ -23,11 +23,13 @@ const NavBar = observer(() => {
             <NavLink style={{color: 'white'}} to={SHOP_ROUTE}>DeviceShop</NavLink>
             {user.isAuth ?
                 <Nav className="ms-auto" style={{color: 'white'}}>
+                    {user.user.role === 'ADMIN' &&
                     <Button variant={"outline-light"}
                             onClick={() => navigate(ADMIN_ROUTE)}
                     >
                         Admin panel
                     </Button>
+                    }
                     <Button variant={"outline-light"}
                             onClick={() => logOut()}
                             className={"ms-2"}
