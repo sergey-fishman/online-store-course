@@ -14,7 +14,8 @@ const NavBar = observer(() => {
     const navigate = useNavigate()
 
     const logOut = () => {
-        user.setUser = {};
+        localStorage.removeItem('token')
+        user.setUser({});
         user.setIsAuth(false);
     }
 
