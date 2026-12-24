@@ -3,7 +3,7 @@ import {Route, Routes, Navigate} from 'react-router-dom'
 import {authRoutes, publicRoutes} from "../routes";
 import {SHOP_ROUTE} from "../utils/consts";
 import {Context} from "../index";
-import {observer} from "mobx-react-lite/src/observer";
+import {observer} from "mobx-react-lite";
 
 const AppRouter = observer(() => {
     const {user} = useContext(Context)
