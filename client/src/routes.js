@@ -5,11 +5,14 @@ import Shop from "./pages/Shop";
 import Auth from "./pages/Auth";
 import DevicePage from "./pages/DevicePage";
 
-export const authRoutes = [
+export const adminRoutes = [
     {
         path: ADMIN_ROUTE,
         Component: Admin
-    },
+    }
+]
+
+export const authRoutes = [
     {
         path: BASKET_ROUTE,
         Component: Basket

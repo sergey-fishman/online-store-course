@@ -13,7 +13,7 @@ const generateJwt = (id, email, role) => {
 
 class UserController {
     async registration(req, res, next) {
-        const {email, password, role} = req.body;
+        const {email, password} = req.body;
         if (!email || !password) {
             return next(ApiError.badRequest("Wrong email or password"))
         }
@@ -22,7 +22,7 @@ class UserController {
             return next(ApiError.badRequest("User already exists"))
         }
         const hashPassword = await bcrypt.hash(password, 5)
-        const user = await User.create({email, role, password: hashPassword})
+        const user = await User.create({email, role: 'USER', password: hashPassword})
         const basket = await Basket.create({userId: user.id})
         const token = generateJwt(user.id, user.email, user.role)
         return res.json({token})
