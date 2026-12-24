@@ -7,11 +7,16 @@ Test docs spreadsheets [link](https://docs.google.com/spreadsheets/d/1eWcB8NAHsW
 
 ### Update notes
 
-23 Dec, 2026 v.1.0.2
+24 Dec, 2026 v1.0.3
+- fixed a bug where an authorized user without the admin role can use the Admin panel and its functions
+- fixed a bug where a user cannot log out because token was not deleted from local storage
+- fixed a bug where a user cannot log in again after logging out unless reloading the page
+
+23 Dec, 2026 v1.0.2
 - fix: added error and alert messages if server is not available
 
-19 Dec, 2026 v.1.0.1
+19 Dec, 2026 v1.0.1
 - Fixed Uncaught (in promise) AxiosError on the web-page when starting the client
 
-19 Dec, 2026 v.1.0.0
+19 Dec, 2026 v1.0.0
 - First release
