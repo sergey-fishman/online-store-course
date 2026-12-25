@@ -13,7 +13,13 @@ const DevicePage = () => {
 
     useEffect(() => {
         fetchOneDevice(id)
-            .then(data => setDevice(data))
+            .then(data => {
+                if (!data) {
+                    setError('Device not found')
+                    return
+                }
+                setDevice(data)
+            })
             .catch(e => setError(getErrorMessage(e)))
     }, [id])
 
