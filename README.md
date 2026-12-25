@@ -7,6 +7,10 @@ Test docs spreadsheets [link](https://docs.google.com/spreadsheets/d/1eWcB8NAHsW
 
 ### Update notes
 
+25 Dec, 2025 v1.0.4
+- fixed a bug where all device items on the Shop page have a title "Sumsung"
+- fixed a bug where uncaught runtime Axios Errors overlay apeared on the web-page when navigating to non-existing device page
+
 24 Dec, 2026 v1.0.3
 - fixed a bug where an authorized user without the admin role can use the Admin panel and its functions
 - fixed a bug where a user cannot log out because token was not deleted from local storage
