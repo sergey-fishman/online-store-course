@@ -67,7 +67,7 @@ const CreateDevice = observer(({show, onHide}) => {
 
         createDevice(formData)
             .then(() => onHide())
-            .catch(e => alert(getErrorMessage(e)))
+            .catch(e => setServerError(getErrorMessage(e)))
     }
 
     return (
