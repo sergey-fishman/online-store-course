@@ -55,8 +55,8 @@ const CreateBrand = ({show, onHide}) => {
                     </Form.Control.Feedback>
                 </Modal.Body>
                 <Modal.Footer>
-                    <Button variant={"outline-danger"} onClick={onHide}>Close</Button>
-                    <Button variant={"outline-success"} type={"submit"}>Submit</Button>
+                    <Button name={"btnClose"} variant={"outline-danger"} onClick={onHide}>Close</Button>
+                    <Button name={"btnSubmit"} variant={"outline-success"} type={"submit"}>Submit</Button>
                 </Modal.Footer>
             </Form>
         </Modal>
