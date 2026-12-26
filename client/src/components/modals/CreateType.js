@@ -1,43 +1,60 @@
 import React, {useState} from 'react';
-import {Button, Form, Modal} from "react-bootstrap";
+import {Alert, Button, Form, FormControl, Modal} from "react-bootstrap";
 import {createType} from "../../http/deviceAPI";
 import {getErrorMessage} from "../../http/errors";
 
 const CreateType = ({show, onHide}) => {
     const [value, setValue] = useState('')
+    const [validated, setValidated] = useState(false)
+    const [serverError, setServerError] = useState('')
 
-    const addType = () => {
-        createType({name: value})
-            .then(data => setValue('')) // sets an empty input string after a successful request
-            .catch(e => alert(getErrorMessage(e)))
-        onHide();
+    const reset = () => {
+        setValue('')
+        setValidated(false)
+        setServerError('')
+    }
+
+    const handleSubmit = (event) => {
+        event.preventDefault()
+        setValidated(true)
+        setServerError('')
+        if (!event.currentTarget.checkValidity()) return
+
+        createType({name: value.trim()})
+            .then(() => onHide())
+            .catch(e => setServerError(getErrorMessage(e)))
     }
 
     return (
-        <Modal
-            show={show}
-            onHide={onHide}
-            size="lg"
-            aria-labelledby="contained-modal-title-vcenter"
-            centered
-        >
+        <Modal show={show}
+               onHide={onHide}
+               onExited={reset}
+               size="lg"
+               aria-labelledby="contained-modal-title-vcenter"
+               centered>
             <Modal.Header closeButton>
                 <Modal.Title id="contained-modal-title-vcenter">
-                    Add a new type
-                </Modal.Title>
+                    Add a new type</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
-                <Form>
-                    <Form.Control
+            <Form noValidate validated={validated} onSubmit={handleSubmit}>
+                <Modal.Body>
+                    {serverError && <Alert variant={"danger"}>{serverError}</Alert>}
+                    <FormControl id={"inputType"}
+                        required
+                        pattern=".*\S.*"
                         value={value}
                         onChange={e => setValue(e.target.value)}
-                        placeholder={"Input type name"}/>
-                </Form>
-            </Modal.Body>
-            <Modal.Footer>
-                <Button variant={"outline-danger"} onClick={onHide}>Close</Button>
-                <Button variant={"outline-success"} onClick={addType}>Add</Button>
-            </Modal.Footer>
+                        placeholder={"Input type name"}
+                    />
+                    <Form.Control.Feedback type={"invalid"}>
+                        Please enter a type name.
+                    </Form.Control.Feedback>
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button variant={"outline-danger"} onClick={onHide}>Close</Button>
+                    <Button variant={"outline-success"} type={"submit"}>Add</Button>
+                </Modal.Footer>
+            </Form>
         </Modal>
     );
 };
