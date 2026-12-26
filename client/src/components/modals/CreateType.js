@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Alert, Button, Form, FormControl, Modal} from "react-bootstrap";
+import {Alert, Button, Form, Modal} from "react-bootstrap";
 import {createType} from "../../http/deviceAPI";
 import {getErrorMessage} from "../../http/errors";
 
@@ -39,7 +39,8 @@ const CreateType = ({show, onHide}) => {
             <Form noValidate validated={validated} onSubmit={handleSubmit}>
                 <Modal.Body>
                     {serverError && <Alert variant={"danger"}>{serverError}</Alert>}
-                    <FormControl id={"inputType"}
+                    <Form.Control
+                        id={"inputType"}
                         required
                         pattern=".*\S.*"
                         value={value}
@@ -52,7 +53,7 @@ const CreateType = ({show, onHide}) => {
                 </Modal.Body>
                 <Modal.Footer>
                     <Button variant={"outline-danger"} onClick={onHide}>Close</Button>
-                    <Button variant={"outline-success"} type={"submit"}>Add</Button>
+                    <Button variant={"outline-success"} type={"submit"}>Submit</Button>
                 </Modal.Footer>
             </Form>
         </Modal>
