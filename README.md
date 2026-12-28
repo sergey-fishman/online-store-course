@@ -3,12 +3,16 @@ and use it as a test subject, eventually adding new features, designing test cas
 There is a source code in this repository called "First stable release" version 1.0.0. "Stable" is rather a conditional term here, because actually this release is quite raw.
 Nonetheless, it starts, it runs, it works.
 
-Test docs spreadsheets [link](https://docs.google.com/spreadsheets/d/1eWcB8NAHsWT7GA34w8zALdLGB6wpo-j18eokm0U6l3Q/edit?usp=sharing) for GUI tests will be gradually filled out.
+Test docs spreadsheets [online-store UI STD](https://docs.google.com/spreadsheets/d/1eWcB8NAHsWT7GA34w8zALdLGB6wpo-j18eokm0U6l3Q/edit?usp=sharing) for GUI tests will be gradually filled out.
 
 ### Update notes
 
-25 Dec, 2025 v1.0.4
-- fixed a bug where all device items on the Shop page have a title "Sumsung"
+28 Dec, 2026
+- added client and server form validation for all three modal windows
+- added client and server form validation for authentication
+
+25 Dec, 2026 v1.0.4
+- fixed a bug where all device items on the Shop page have a title "Samsung"
 - fixed a bug where uncaught runtime Axios Errors overlay apeared on the web-page when navigating to non-existing device page
 
 24 Dec, 2026 v1.0.3
