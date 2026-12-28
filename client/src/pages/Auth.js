@@ -1,6 +1,6 @@
 import React, {useContext, useEffect, useState} from 'react';
 import Container from "react-bootstrap/Container";
-import {Alert, Card, Form} from "react-bootstrap";
+import {Alert, Card, Form, InputGroup} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import {NavLink, useLocation, useNavigate} from "react-router-dom";
 import {LOGIN_ROUTE, REGISTRATION_ROUTE, SHOP_ROUTE} from "../utils/consts";
@@ -32,11 +32,15 @@ const Auth = observer(() => {
     const [accepted, setAccepted] = useState(false)
     const [validated, setValidated] = useState(false)
     const [serverError, setServerError] = useState('')
+    const [showPassword, setShowPassword] = useState(false)
 
     useEffect(() => {
         setValidated(false)
         setServerError('')
         setAccepted(false)
+        setShowPassword(false)
+        setEmail('')
+        setPassword('')
     }, [location.pathname])
 
     const handleSubmit = async (event) => {
@@ -83,21 +87,29 @@ const Auth = observer(() => {
                     </Form.Group>
 
                     <Form.Group className={"mt-2"} controlId={"inputPassword"}>
-                        <Form.Control
-                            required
-                            type={"password"}
-                            pattern={isLogin ? undefined : PASSWORD_PATTERN}
-                            placeholder={"Enter your password..."}
-                            value={password}
-                            onChange={e => setPassword(e.target.value)}
-                        />
+                        <InputGroup hasValidation>
+                            <Form.Control
+                                required
+                                type={showPassword ? 'text' : 'password'}
+                                pattern={isLogin ? undefined : PASSWORD_PATTERN}
+                                placeholder={"Enter your password..."}
+                                value={password}
+                                onChange={e => setPassword(e.target.value)}
+                            />
+                            <Button
+                                variant={"outline-secondary"}
+                                onClick={() => setShowPassword(!showPassword)}
+                            >
+                                {showPassword ? 'Hide' : 'Show'}
+                            </Button>
+                            <Form.Control.Feedback type={"invalid"}>
+                                {isLogin ? 'Please enter your password.' : 'The password does not meet the requirements.'}
+                            </Form.Control.Feedback>
+                        </InputGroup>
                         {!isLogin &&
                             <Form.Text muted>
                                 8-15 characters: A-Z, a-z, a digit and a special character, no spaces.
                             </Form.Text>}
-                        <Form.Control.Feedback type={"invalid"}>
-                            {isLogin ? 'Please enter your password.' : 'The password does not meet the requirements.'}
-                        </Form.Control.Feedback>
                     </Form.Group>
 
                     {!isLogin &&

@@ -7,7 +7,10 @@ Test docs spreadsheets [online-store UI STD](https://docs.google.com/spreadsheet
 
 ### Update notes
 
-28 Dec, 2026
+28 Dec, 2026 v1.2.0
+- added show password feature
+
+28 Dec, 2026 v1.1.0
 - added client and server form validation for all three modal windows
 - added client and server form validation for authentication
 
