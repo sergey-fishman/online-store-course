@@ -40,7 +40,7 @@ const NavBar = observer(() => {
                 </Nav>
                 :
                 <Nav className="ms-auto" style={{color: 'white'}}>
-                    <Button variant={"outline-light"} onClick={() => navigate(LOGIN_ROUTE)}>Sign up</Button>
+                    <Button variant={"outline-light"} onClick={() => navigate(LOGIN_ROUTE)}>Log in</Button>
                 </Nav>}
         </Container>
     </Navbar>)
